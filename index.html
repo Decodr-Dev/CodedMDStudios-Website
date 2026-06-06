@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodedMD — Useful first, clever second</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="anim-init.js"></script>
+<style>
+  /* ---- Home-only styling ---- */
+  .hero{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,80px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+  .hero h1{font-size:clamp(3.4rem,9.5vw,8rem);line-height:.9;letter-spacing:-.04em}
+  .hero .sub{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2.7rem);
+    letter-spacing:-.03em;line-height:1.02;margin-top:.18em}
+
+  /* floating sticker collage */
+  .collage{position:relative;min-height:440px}
+  .stk{position:absolute;border-radius:22px;background:var(--paper-card);border:2px solid var(--ink);
+    box-shadow:6px 7px 0 var(--ink);padding:18px 20px;width:min(64%,290px);will-change:transform}
+  .stk h4{font-size:1.18rem;letter-spacing:-.02em}
+  .stk .s-row{display:flex;align-items:center;gap:9px;margin-top:4px}
+  .stk-1{top:2%;left:0;background:#fff;animation:float1 7s ease-in-out infinite}
+  .stk-2{top:33%;right:0;background:#fdf4dd;animation:float2 8s ease-in-out infinite}
+  .stk-3{bottom:0;left:8%;background:#eaf7f2;animation:float1 9s ease-in-out infinite reverse}
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(-1.5deg)}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(3.5deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+  @media(prefers-reduced-motion:reduce){.stk{animation:none}}
+  @media(max-width:920px){.collage{min-height:380px;max-width:440px;margin-inline:auto}}
+
+  .mini-book{width:70px;height:92px;border-radius:5px 9px 9px 5px;background:var(--coral);
+    box-shadow:inset -7px 0 0 rgba(0,0,0,.12);display:flex;align-items:flex-end;padding:9px;color:#fff;
+    font-family:var(--display);font-weight:700;font-size:.72rem;line-height:1}
+  .scan-card{display:flex;align-items:center;gap:10px}
+  .scan-tick{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex-shrink:0}
+
+  /* numbered work blocks */
+  .work-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;
+    padding-block:clamp(36px,5vw,64px)}
+  .work-row:not(:last-child){border-bottom:1.5px dashed var(--line)}
+  .work-row.flip .visual{order:-1}
+  @media(max-width:820px){.work-row{grid-template-columns:1fr;gap:26px}.work-row.flip .visual{order:0}}
+  .work-num{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--coral);letter-spacing:.02em}
+  .visual{border-radius:var(--r-lg);border:1.5px solid var(--ink);min-height:280px;position:relative;
+    overflow:hidden;display:grid;place-items:center;box-shadow:5px 6px 0 var(--ink)}
+  .v-apps{background:linear-gradient(160deg,#eef2fe,#dfe7fd)}
+  .v-books{background:linear-gradient(160deg,#fdf4dd,#f7e6b6)}
+  .v-cook{background:linear-gradient(160deg,#eaf7f2,#cdeee2)}
+
+  .float-chip{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:14px;
+    padding:9px 13px;font-family:var(--display);font-weight:600;font-size:.92rem;box-shadow:3px 3px 0 var(--ink)}
+
+  .statement{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);overflow:hidden;position:relative}
+  .statement .big{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:.98;
+    font-size:clamp(2.2rem,6vw,5rem)}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand" aria-label="CodedMD home">
+      <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg>
+      CodedMD
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="navlink" href="index.html" aria-current="page">Home</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="navlink" href="work.html">Work</a>
+      <a class="navlink" href="connect.html">Connect</a>
+      <a class="navlink" href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="connect.html#newsletter" class="btn btn-coral btn-sm">Get the newsletter</a>
+      <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="kicker reveal"><span class="dot"></span> A small studio that makes useful things</span>
+      <h1 class="reveal d1" style="margin-top:18px">We make<br>things.</h1>
+      <div class="sub reveal d2">
+        Mostly for
+        <span class="cycler c-coral">
+          <span>clinicians.</span>
+          <span class="c-teal">learners.</span>
+          <span class="c-sky">literally anyone.</span>
+        </span>
+      </div>
+      <p class="lead reveal d3" style="margin-top:26px">
+        Apps, books, tools, a few experiments, and the occasional thing we can't quite categorise.
+        Some of it's for clinicians. Some for learners. Some for literally anyone.
+        All of it tries to be <span class="serif" style="font-size:1.1em">useful first and clever second.</span>
+      </p>
+      <div class="reveal d4" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center">
+        <a href="work.html" class="btn">See what we've made <span class="arr">→</span></a>
+        <a href="connect.html#newsletter" class="tlink">Don't let me miss it <span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <!-- sticker collage -->
+    <div class="collage reveal d2">
+      <div class="stk stk-1 tilt">
+        <span class="chip sky">Chrome extension</span>
+        <h4 style="margin-top:10px">Decodr</h4>
+        <p class="muted" style="font-size:.92rem;margin-top:2px">NotebookLM, but with the bits you wished it had.</p>
+      </div>
+      <div class="stk stk-2 tilt">
+        <div class="s-row" style="gap:14px;align-items:center">
+          <div class="mini-book">Clerking</div>
+          <div>
+            <h4 style="font-size:1.05rem">The Clerking Book</h4>
+            <p class="muted" style="font-size:.86rem;margin-top:3px">Made for the wards. Not a textbook pretending.</p>
+          </div>
+        </div>
+      </div>
+      <div class="stk stk-3 tilt">
+        <span class="chip teal">Paper → spreadsheet</span>
+        <div class="scan-card" style="margin-top:11px">
+          <div class="scan-tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div><h4 style="font-size:1.02rem">Scan Form</h4><p class="muted" style="font-size:.84rem">400 forms. Zero crying.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- helper line -->
+<section class="wrap" style="padding-bottom:18px">
+  <div class="reveal" style="border:1.5px dashed var(--line);border-radius:var(--r);padding:18px 22px;display:flex;
+    gap:14px 26px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(255,255,255,.4)">
+    <p class="muted" style="font-size:1.02rem;max-width:60ch">
+      Looking for something specific? The tools and apps live on <a href="work.html" class="tlink" style="font-size:1em">Work</a>,
+      the books are there too, and <a href="connect.html" class="tlink" style="font-size:1em">Connect</a> is where we talk about what's next.
+    </p>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="pad-sm" style="padding-block:clamp(26px,4vw,46px)">
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="it">Apps <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Books <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Tools <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Experiments <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Things you can't categorise <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Apps <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Books <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Tools <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Experiments <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+      <span class="it">Things you can't categorise <svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE DO ============ -->
+<section class="pad wrap">
+  <div class="reveal" style="max-width:760px">
+    <span class="kicker"><span class="dot"></span> What we do</span>
+    <h2 class="h2" style="margin-top:18px">Everything here is something <span class="mark">we made.</span></h2>
+    <p class="lead" style="margin-top:20px">
+      Everything on this site is something we've built, are building, or can't stop thinking about.
+      <a href="work.html" class="tlink" style="font-size:1em">go poke around <span class="arr">→</span></a>
+    </p>
+  </div>
+
+  <div style="margin-top:clamp(30px,5vw,56px)">
+    <!-- 01 Apps -->
+    <article class="work-row reveal">
+      <div>
+        <span class="work-num">01 — Apps</span>
+        <h3 class="h3" style="margin-top:14px">Little apps, <span class="serif" style="font-size:1.1em">big time-savers.</span></h3>
+        <p class="lead" style="font-size:1.12rem;margin-top:16px">
+          AI that helps you clerk patients. A Chrome extension that upgrades NotebookLM.
+          A scanner that turns paper questionnaires into spreadsheets. Things you'll wonder how you lived without.
+        </p>
+        <a href="work.html#tools" class="btn btn-ghost btn-sm" style="margin-top:24px">Go to tools &amp; apps <span class="arr">→</span></a>
+      </div>
+      <div class="visual v-apps tilt">
+        <span class="float-chip" style="top:18%;left:10%;transform:rotate(-5deg)">⌘ Decodr</span>
+        <span class="float-chip" style="top:46%;right:10%;transform:rotate(4deg);color:var(--teal)">Ask your notes ↩</span>
+        <span class="float-chip" style="bottom:16%;left:22%;transform:rotate(2deg)">Scan → .csv</span>
+      </div>
+    </article>
+
+    <!-- 02 Books -->
+    <article class="work-row flip reveal">
+      <div>
+        <span class="work-num" style="color:var(--gold)">02 — Books</span>
+        <h3 class="h3" style="margin-top:14px">Paper. Still a <span class="mark teal">great technology.</span></h3>
+        <p class="lead" style="font-size:1.12rem;margin-top:16px">
+          Some things just work better on paper. Clerking is one, active recall is another.
+          We built a clerking book for the wards and an active recall book that makes your brain work the way it's supposed to.
+        </p>
+        <a href="work.html#books" class="btn btn-ghost btn-sm" style="margin-top:24px">Read about the books <span class="arr">→</span></a>
+      </div>
+      <div class="visual v-books tilt">
+        <div style="display:flex;gap:18px;transform:rotate(-3deg)">
+          <div class="mini-book" style="width:96px;height:128px;font-size:.9rem;background:var(--coral)">The Clerking Book</div>
+          <div class="mini-book" style="width:96px;height:128px;font-size:.9rem;background:var(--ink);transform:rotate(5deg)">Active Recall · IM</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 cooking -->
+    <article class="work-row reveal">
+      <div>
+        <span class="work-num" style="color:var(--teal)">03 — What's cooking</span>
+        <h3 class="h3" style="margin-top:14px">In the <span class="mark coral">works.</span></h3>
+        <p class="lead" style="font-size:1.12rem;margin-top:16px">
+          A study room platform. A library of ready-made NotebookLM notebooks. A bunch of USMLE stuff.
+          None of it is live yet — but you can put your name down and we'll find you when it is.
+        </p>
+        <a href="connect.html#cooking" class="btn btn-ghost btn-sm" style="margin-top:24px">See what's cooking <span class="arr">→</span></a>
+      </div>
+      <div class="visual v-cook tilt">
+        <span class="float-chip" style="top:20%;left:12%;transform:rotate(-4deg)">Study rooms <span style="color:var(--ink-faint)">soon</span></span>
+        <span class="float-chip" style="top:48%;right:8%;transform:rotate(5deg)">USMLE 🩺</span>
+        <span class="float-chip" style="bottom:18%;left:26%;transform:rotate(-2deg);color:var(--teal)">NotebookLM Library</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="pad-sm wrap">
+  <div class="statement reveal pad" style="padding-inline:clamp(28px,6vw,90px);text-align:center">
+    <svg class="spin-slow" viewBox="0 0 40 40" fill="var(--gold)" style="width:46px;height:46px;margin:0 auto 22px"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg>
+    <p class="big">Hard work is fine.<br><span class="c-gold serif" style="font-size:1.05em">Hard work for no reason</span> is a scam.</p>
+    <p class="lead" style="color:rgba(251,246,236,.78);margin:26px auto 0;max-width:48ch">
+      If we can save you an hour, that's an hour you get to be a person again. Eat lunch. Text your mum. That's the whole point.
+    </p>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="pad-sm wrap" id="newsletter">
+  <div class="news reveal pad" style="padding-inline:clamp(28px,6vw,72px)">
+    <div class="grid-2" style="align-items:center">
+      <div>
+        <span class="kicker" style="color:rgba(255,255,255,.85)"><span class="dot" style="background:#fff"></span> Don't be a stranger</span>
+        <h2 class="h2" style="color:#fff;margin-top:16px">We email when we make<br>something new.</h2>
+        <p style="color:rgba(255,255,255,.85);margin-top:14px;font-size:1.1rem;max-width:42ch">Not often. Not long. Just the stuff worth knowing.</p>
+      </div>
+      <form data-fake data-done="You're in ✦" class="reveal d2">
+        <div class="inp" style="margin-top:0">
+          <input type="email" required placeholder="you@hospital.com" aria-label="Email">
+          <button type="submit" class="btn">Get the newsletter <span class="arr">→</span></button>
+        </div>
+        <p class="form-note" hidden style="color:#fff;margin-top:14px;font-weight:600">Done. We'll only write when it's worth it. ♥</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <div class="foot-brand" style="display:flex;align-items:center;gap:.3em">
+          <svg viewBox="0 0 40 40" fill="var(--coral)" style="width:34px;height:34px"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg>
+          CodedMD
+        </div>
+        <p class="foot-tag">Useful first, clever second. Built for clinicians, learners, and anyone who wants their tools to pull their weight.</p>
+      </div>
+      <div><h5>Site</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+        <li><a href="work.html">Work</a></li><li><a href="connect.html">Connect</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h5>Work</h5><ul>
+        <li><a href="work.html#tools">Tools</a></li><li><a href="work.html#books">Books</a></li><li><a href="connect.html#cooking">What's cooking</a></li>
+      </ul></div>
+      <div><h5>Connect</h5><ul>
+        <li><a href="connect.html#blog">Blog</a></li><li><a href="connect.html#community">Community</a></li><li><a href="contact.html">Email us</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> CodedMD — made by the coders ✺</span>
+      <span>hello@codedmd.com</span>
+    </div>
+  </div>
+  <div class="giant-word">CodedMD</div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="main.js"></script>
+</body>
+</html>

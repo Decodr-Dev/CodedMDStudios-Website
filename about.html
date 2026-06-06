@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — CodedMD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="anim-init.js"></script>
+<style>
+  .about-hero{padding-top:clamp(48px,7vw,92px);padding-bottom:clamp(30px,4vw,56px)}
+  .about-hero h1{font-size:clamp(3rem,8.5vw,7rem);line-height:.92;letter-spacing:-.04em}
+
+  /* narrative column */
+  .story{max-width:760px;margin-inline:auto}
+  .story p{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.55;color:var(--ink);margin-top:1.2em;text-wrap:pretty}
+  .story p.muted{color:var(--ink-soft)}
+  .dropword{font-family:var(--serif);font-style:italic;color:var(--coral);font-size:1.12em}
+  .pull{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.0;
+    font-size:clamp(1.9rem,4.4vw,3.2rem);margin:.6em 0;text-wrap:balance}
+
+  .ledger{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0}
+  .ledger .tag{font-family:var(--display);font-weight:600;font-size:.95rem;padding:.4em .9em;border-radius:var(--r-pill);
+    border:1.5px solid var(--ink);background:var(--paper-card)}
+
+  .why{background:var(--ink);color:var(--paper)}
+  .why .pull{color:#fff}
+  .why p{color:rgba(251,246,236,.82)}
+
+  .sign{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand" aria-label="CodedMD home">
+      <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg>
+      CodedMD
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="about.html" aria-current="page">About</a>
+      <a class="navlink" href="work.html">Work</a>
+      <a class="navlink" href="connect.html">Connect</a>
+      <a class="navlink" href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="connect.html#newsletter" class="btn btn-coral btn-sm">Get the newsletter</a>
+      <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="about-hero wrap">
+  <span class="kicker reveal"><span class="dot"></span> About</span>
+  <h1 class="reveal d1" style="margin-top:18px">We're CodedMD.<br><span class="serif c-coral" style="font-weight:400">Here's why we exist.</span></h1>
+  <p class="lead reveal d2" style="margin-top:22px;font-size:clamp(1.2rem,1.8vw,1.5rem)">
+    The short version: we got tired of medicine being harder than it needs to be — so we started building our way out of it.
+  </p>
+</section>
+
+<!-- ============ ORIGIN STORY ============ -->
+<section class="pad-sm wrap">
+  <div class="story">
+    <div class="reveal ledger">
+      <span class="tag c-coral">Fifth year</span>
+      <span class="tag">Final paper</span>
+      <span class="tag" style="border-style:dashed">Hours to go</span>
+      <span class="tag">No plan</span>
+    </div>
+
+    <p class="reveal d1" style="margin-top:30px">
+      A group of us showed up to the venue knowing we were cooked. Hours to go. Mountains of material. No plan.
+    </p>
+    <p class="reveal">
+      And then something weird happened. We started absorbing information faster than we ever had in our lives.
+      Call it adrenaline. Call it panic. Call it the brain finally deciding to cooperate.
+    </p>
+
+    <p class="pull reveal">
+      We started calling it <span class="mark coral">coding</span> — squashing huge topics into shapes the brain could actually hold.
+    </p>
+
+    <p class="reveal muted">
+      We passed. We kept doing it. Our group became <span class="dropword">"The Coders."</span>
+    </p>
+    <p class="reveal">
+      CodedMD is the next step: taking what worked for us and building it into tools, books, and resources for everyone else.
+      <strong>The group was the lab. CodedMD is the product.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ============ WHY WE EXIST ============ -->
+<section class="why pad">
+  <div class="wrap story">
+    <span class="kicker reveal" style="color:rgba(251,246,236,.7)"><span class="dot"></span> Why we exist</span>
+    <p class="pull reveal d1" style="margin-top:18px">The system is too serious<br>for <span class="c-gold serif" style="font-weight:400">no reason.</span></p>
+    <p class="reveal d2">
+      Somewhere along the way, medical education decided that being tired was the same as being good.
+      That skipping meals was a personality trait. That touching grass was for weaker degrees.
+    </p>
+    <p class="reveal d3">
+      We think that's silly. Medicine is hard enough without the extra layer of performative suffering.
+      Our whole thing is making the learning part easier so you can get back to being a human being.
+    </p>
+    <div class="reveal d3 ledger" style="margin-top:26px">
+      <span class="tag" style="background:transparent;border-color:rgba(251,246,236,.5);color:#fff">Eat a real lunch 🥪</span>
+      <span class="tag" style="background:transparent;border-color:rgba(251,246,236,.5);color:#fff">Text your mum 📱</span>
+      <span class="tag" style="background:transparent;border-color:rgba(251,246,236,.5);color:#fff">Go to the wedding 💍</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO WE ARE ============ -->
+<section class="pad wrap">
+  <div class="grid-2">
+    <div class="reveal">
+      <span class="kicker"><span class="dot"></span> Who we are</span>
+      <h2 class="h2" style="margin-top:18px">A small team,<br><span class="mark">for now.</span></h2>
+    </div>
+    <div class="reveal d1">
+      <p class="lead" style="font-size:1.25rem;color:var(--ink)">
+        We're keeping our names off the page for now. The lineup is still shaking out, and we'd rather let the work do the introducing.
+        When we're ready, you'll meet us properly.
+      </p>
+      <p class="sign" style="margin-top:28px">— the coders
+        <svg class="spin-slow" viewBox="0 0 40 40" fill="var(--coral)" style="width:26px;height:26px;display:inline-block;vertical-align:-3px">
+          <path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="pad-sm wrap">
+  <div class="reveal card sticker" style="padding:clamp(34px,5vw,60px);text-align:center;background:var(--paper-deep)">
+    <h2 class="h2">Want to see the work?</h2>
+    <p class="lead" style="margin:16px auto 0">The tools, the books, and everything we're cooking up next.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px">
+      <a href="work.html" class="btn btn-coral">See what we've made <span class="arr">→</span></a>
+      <a href="connect.html#cooking" class="btn btn-ghost">What's cooking <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <div class="foot-brand" style="display:flex;align-items:center;gap:.3em">
+          <svg viewBox="0 0 40 40" fill="var(--coral)" style="width:34px;height:34px"><path d="M20 1.5c1.6 9.4 7.5 15.3 17 16.9-9.5 1.6-15.4 7.5-17 16.9-1.6-9.4-7.5-15.3-17-16.9 9.5-1.6 15.4-7.5 17-16.9Z"/></svg>
+          CodedMD
+        </div>
+        <p class="foot-tag">Useful first, clever second. Built for clinicians, learners, and anyone who wants their tools to pull their weight.</p>
+      </div>
+      <div><h5>Site</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+        <li><a href="work.html">Work</a></li><li><a href="connect.html">Connect</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h5>Work</h5><ul>
+        <li><a href="work.html#tools">Tools</a></li><li><a href="work.html#books">Books</a></li><li><a href="connect.html#cooking">What's cooking</a></li>
+      </ul></div>
+      <div><h5>Connect</h5><ul>
+        <li><a href="connect.html#blog">Blog</a></li><li><a href="connect.html#community">Community</a></li><li><a href="contact.html">Email us</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> CodedMD — made by the coders ✺</span>
+      <span>hello@codedmd.com</span>
+    </div>
+  </div>
+  <div class="giant-word">CodedMD</div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="main.js"></script>
+</body>
+</html>
